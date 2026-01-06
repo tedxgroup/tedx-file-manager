@@ -11,28 +11,70 @@ const Toast = ({ message, type = 'success', onClose, duration = 3000 }) => {
   }, [duration, onClose]);
 
   const icons = {
-    success: <CheckCircle className="w-5 h-5" />,
-    error: <XCircle className="w-5 h-5" />,
-    warning: <AlertTriangle className="w-5 h-5" />,
+    success: <CheckCircle style={{ width: '20px', height: '20px' }} />,
+    error: <XCircle style={{ width: '20px', height: '20px' }} />,
+    warning: <AlertTriangle style={{ width: '20px', height: '20px' }} />,
   };
 
   const colors = {
-    success: 'bg-emerald-500/20 border-emerald-500/50 text-emerald-400',
-    error: 'bg-red-500/20 border-red-500/50 text-red-400',
-    warning: 'bg-yellow-500/20 border-yellow-500/50 text-yellow-400',
+    success: {
+      backgroundColor: 'rgba(16, 185, 129, 0.2)',
+      borderColor: 'rgba(16, 185, 129, 0.5)',
+      color: '#34D399',
+    },
+    error: {
+      backgroundColor: 'rgba(239, 68, 68, 0.2)',
+      borderColor: 'rgba(239, 68, 68, 0.5)',
+      color: '#F87171',
+    },
+    warning: {
+      backgroundColor: 'rgba(245, 158, 11, 0.2)',
+      borderColor: 'rgba(245, 158, 11, 0.5)',
+      color: '#FBBF24',
+    },
   };
+
+  const colorStyle = colors[type];
 
   return (
     <div
-      className={`fixed bottom-6 right-6 flex items-center gap-3 px-4 py-3 rounded-lg border backdrop-blur-sm ${colors[type]} animate-slide-up z-50`}
+      style={{
+        position: 'fixed',
+        bottom: '24px',
+        right: '24px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '12px',
+        padding: '12px 16px',
+        borderRadius: '8px',
+        border: `1px solid ${colorStyle.borderColor}`,
+        backgroundColor: colorStyle.backgroundColor,
+        color: colorStyle.color,
+        backdropFilter: 'blur(8px)',
+        zIndex: 50,
+        animation: 'slide-up 0.3s ease-out forwards',
+      }}
     >
       {icons[type]}
-      <span className="text-sm font-medium">{message}</span>
+      <span style={{ fontSize: '0.875rem', fontWeight: '500' }}>{message}</span>
       <button
         onClick={onClose}
-        className="ml-2 hover:opacity-70 transition-opacity"
+        style={{
+          marginLeft: '8px',
+          background: 'none',
+          border: 'none',
+          color: 'inherit',
+          cursor: 'pointer',
+          opacity: 0.7,
+          transition: 'opacity 0.2s',
+          padding: 0,
+          display: 'flex',
+          alignItems: 'center',
+        }}
+        onMouseEnter={(e) => (e.target.style.opacity = '1')}
+        onMouseLeave={(e) => (e.target.style.opacity = '0.7')}
       >
-        <X className="w-4 h-4" />
+        <X style={{ width: '16px', height: '16px' }} />
       </button>
     </div>
   );

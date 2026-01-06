@@ -26,6 +26,251 @@ import {
 } from '../services/s3Service';
 import Toast from './Toast';
 
+const styles = {
+  container: {
+    minHeight: '100vh',
+    backgroundColor: '#0A0A0A',
+    padding: '24px',
+  },
+  header: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '16px',
+    marginBottom: '24px',
+  },
+  title: {
+    fontSize: '1.5rem',
+    fontWeight: 'bold',
+  },
+  subtitle: {
+    color: '#6B7280',
+    fontSize: '0.875rem',
+    marginTop: '4px',
+  },
+  headerButtons: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px',
+  },
+  button: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    padding: '8px 16px',
+    backgroundColor: '#252525',
+    border: '1px solid #1C1C1C',
+    borderRadius: '8px',
+    color: '#D1D5DB',
+    cursor: 'pointer',
+    fontSize: '0.875rem',
+    transition: 'all 0.2s',
+  },
+  primaryButton: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    padding: '8px 16px',
+    background: 'linear-gradient(135deg, #10B981, #059669)',
+    border: 'none',
+    borderRadius: '8px',
+    color: '#ffffff',
+    fontWeight: '500',
+    cursor: 'pointer',
+    fontSize: '0.875rem',
+    transition: 'opacity 0.2s',
+  },
+  toolbar: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '16px',
+    marginBottom: '24px',
+  },
+  breadcrumbs: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '4px',
+    flexWrap: 'wrap',
+  },
+  breadcrumbButton: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    padding: '4px 8px',
+    backgroundColor: 'transparent',
+    border: 'none',
+    borderRadius: '6px',
+    color: '#9CA3AF',
+    cursor: 'pointer',
+    fontSize: '0.875rem',
+    transition: 'all 0.2s',
+  },
+  breadcrumbActive: {
+    color: '#10B981',
+    fontWeight: '500',
+  },
+  dropZone: {
+    position: 'relative',
+    backgroundColor: '#252525',
+    border: '2px dashed #1C1C1C',
+    borderRadius: '12px',
+    minHeight: '400px',
+    transition: 'all 0.2s',
+  },
+  dropZoneActive: {
+    borderColor: '#10B981',
+    backgroundColor: 'rgba(16, 185, 129, 0.05)',
+  },
+  grid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
+    gap: '16px',
+    padding: '16px',
+  },
+  card: {
+    position: 'relative',
+    backgroundColor: '#0A0A0A',
+    border: '1px solid #1C1C1C',
+    borderRadius: '12px',
+    padding: '16px',
+    cursor: 'pointer',
+    transition: 'all 0.2s',
+  },
+  cardContent: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    textAlign: 'center',
+  },
+  fileName: {
+    color: '#E5E7EB',
+    fontSize: '0.875rem',
+    fontWeight: '500',
+    marginTop: '12px',
+    marginBottom: '4px',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+    width: '100%',
+  },
+  fileSize: {
+    color: '#6B7280',
+    fontSize: '0.75rem',
+  },
+  overlay: {
+    position: 'absolute',
+    inset: 0,
+    backgroundColor: 'rgba(10, 10, 10, 0.9)',
+    borderRadius: '12px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '8px',
+  },
+  copyButton: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    padding: '8px 12px',
+    background: 'linear-gradient(135deg, #10B981, #059669)',
+    border: 'none',
+    borderRadius: '8px',
+    color: '#ffffff',
+    fontSize: '0.75rem',
+    fontWeight: '500',
+    cursor: 'pointer',
+  },
+  deleteButton: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    padding: '8px 12px',
+    backgroundColor: 'rgba(239, 68, 68, 0.2)',
+    border: '1px solid rgba(239, 68, 68, 0.3)',
+    borderRadius: '8px',
+    color: '#F87171',
+    fontSize: '0.75rem',
+    fontWeight: '500',
+    cursor: 'pointer',
+  },
+  modal: {
+    position: 'fixed',
+    inset: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    backdropFilter: 'blur(4px)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 50,
+    padding: '16px',
+  },
+  modalContent: {
+    backgroundColor: '#252525',
+    border: '1px solid #1C1C1C',
+    borderRadius: '12px',
+    padding: '24px',
+    maxWidth: '400px',
+    width: '100%',
+  },
+  modalTitle: {
+    fontSize: '1.125rem',
+    fontWeight: '600',
+    color: '#ffffff',
+    marginBottom: '8px',
+  },
+  modalText: {
+    color: '#9CA3AF',
+    fontSize: '0.875rem',
+    marginBottom: '24px',
+  },
+  modalButtons: {
+    display: 'flex',
+    justifyContent: 'flex-end',
+    gap: '12px',
+  },
+  input: {
+    width: '100%',
+    backgroundColor: '#0A0A0A',
+    border: '1px solid #1C1C1C',
+    borderRadius: '8px',
+    padding: '12px 16px',
+    color: '#ffffff',
+    fontSize: '0.95rem',
+    outline: 'none',
+    marginBottom: '16px',
+    boxSizing: 'border-box',
+  },
+  emptyState: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '400px',
+    textAlign: 'center',
+  },
+  error: {
+    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+    border: '1px solid rgba(239, 68, 68, 0.3)',
+    borderRadius: '12px',
+    padding: '24px',
+    marginBottom: '24px',
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: '12px',
+  },
+  spinner: {
+    width: '32px',
+    height: '32px',
+    border: '2px solid rgba(16, 185, 129, 0.3)',
+    borderTopColor: '#10B981',
+    borderRadius: '50%',
+    animation: 'spin 1s linear infinite',
+  },
+};
+
 const FileExplorer = ({ onLogout }) => {
   const [currentPath, setCurrentPath] = useState('');
   const [folders, setFolders] = useState([]);
@@ -78,12 +323,6 @@ const FileExplorer = ({ onLogout }) => {
 
   const navigateToFolder = (folderKey) => {
     setCurrentPath(folderKey);
-  };
-
-  const navigateUp = () => {
-    const parts = currentPath.split('/').filter(Boolean);
-    parts.pop();
-    setCurrentPath(parts.length > 0 ? parts.join('/') + '/' : '');
   };
 
   const getBreadcrumbs = () => {
@@ -208,94 +447,105 @@ const FileExplorer = ({ onLogout }) => {
   };
 
   const getFileIcon = (type) => {
+    const iconStyle = { width: '32px', height: '32px' };
     switch (type) {
       case 'video':
-        return <Video className="w-8 h-8 text-purple-400" />;
+        return <Video style={{ ...iconStyle, color: '#A78BFA' }} />;
       case 'image':
-        return <Image className="w-8 h-8 text-blue-400" />;
+        return <Image style={{ ...iconStyle, color: '#60A5FA' }} />;
       default:
-        return <File className="w-8 h-8 text-gray-400" />;
+        return <File style={{ ...iconStyle, color: '#9CA3AF' }} />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] p-4 md:p-6">
+    <div style={styles.container}>
       {/* Header */}
-      <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <header style={styles.header}>
         <div>
-          <h1 className="text-2xl font-bold">
+          <h1 style={styles.title}>
             <span className="gradient-text">TEDx</span>{' '}
-            <span className="text-white">File Manager</span>
+            <span style={{ color: '#ffffff' }}>File Manager</span>
           </h1>
-          <p className="text-gray-500 text-sm mt-1">
+          <p style={styles.subtitle}>
             {config?.bucketName} ({config?.region})
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div style={styles.headerButtons}>
           <button
             onClick={loadObjects}
-            className="flex items-center gap-2 px-4 py-2 bg-[#252525] border border-[#1C1C1C] rounded-lg text-gray-300 hover:text-white hover:border-gray-600 transition-all"
+            style={styles.button}
+            onMouseEnter={(e) => (e.target.style.color = '#ffffff')}
+            onMouseLeave={(e) => (e.target.style.color = '#D1D5DB')}
           >
-            <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
-            <span className="hidden sm:inline">Refresh</span>
+            <RefreshCw
+              style={{
+                width: '16px',
+                height: '16px',
+                animation: isLoading ? 'spin 1s linear infinite' : 'none',
+              }}
+            />
+            Refresh
           </button>
 
           <button
             onClick={onLogout}
-            className="flex items-center gap-2 px-4 py-2 bg-[#252525] border border-[#1C1C1C] rounded-lg text-gray-300 hover:text-red-400 hover:border-red-500/50 transition-all"
+            style={styles.button}
+            onMouseEnter={(e) => (e.target.style.color = '#F87171')}
+            onMouseLeave={(e) => (e.target.style.color = '#D1D5DB')}
           >
-            <LogOut className="w-4 h-4" />
-            <span className="hidden sm:inline">Logout</span>
+            <LogOut style={{ width: '16px', height: '16px' }} />
+            Logout
           </button>
         </div>
       </header>
 
       {/* Toolbar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+      <div style={styles.toolbar}>
         {/* Breadcrumbs */}
-        <nav className="flex items-center gap-1 flex-wrap">
+        <nav style={styles.breadcrumbs}>
           {getBreadcrumbs().map((crumb, index, arr) => (
-            <div key={crumb.path} className="flex items-center">
+            <div key={crumb.path} style={{ display: 'flex', alignItems: 'center' }}>
               <button
                 onClick={() => setCurrentPath(crumb.path)}
-                className={`flex items-center gap-1.5 px-2 py-1 rounded-md transition-all ${
-                  index === arr.length - 1
-                    ? 'text-emerald-400 font-medium'
-                    : 'text-gray-400 hover:text-white hover:bg-[#252525]'
-                }`}
+                style={{
+                  ...styles.breadcrumbButton,
+                  ...(index === arr.length - 1 ? styles.breadcrumbActive : {}),
+                }}
               >
-                {index === 0 && <Home className="w-4 h-4" />}
+                {index === 0 && <Home style={{ width: '16px', height: '16px' }} />}
                 {crumb.name}
               </button>
               {index < arr.length - 1 && (
-                <ChevronRight className="w-4 h-4 text-gray-600" />
+                <ChevronRight style={{ width: '16px', height: '16px', color: '#4B5563' }} />
               )}
             </div>
           ))}
         </nav>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setShowFolderModal(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-[#252525] border border-[#1C1C1C] rounded-lg text-gray-300 hover:text-white hover:border-gray-600 transition-all"
-          >
-            <FolderPlus className="w-4 h-4" />
-            <span className="hidden sm:inline">New Folder</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <button onClick={() => setShowFolderModal(true)} style={styles.button}>
+            <FolderPlus style={{ width: '16px', height: '16px' }} />
+            New Folder
           </button>
 
           <button
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploading}
-            className="flex items-center gap-2 px-4 py-2 gradient-bg text-white font-medium rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
+            style={{
+              ...styles.primaryButton,
+              opacity: isUploading ? 0.5 : 1,
+              cursor: isUploading ? 'not-allowed' : 'pointer',
+            }}
           >
             {isUploading ? (
-              <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <div style={{ ...styles.spinner, width: '16px', height: '16px' }} />
             ) : (
-              <Upload className="w-4 h-4" />
+              <Upload style={{ width: '16px', height: '16px' }} />
             )}
-            <span className="hidden sm:inline">Upload</span>
+            Upload
           </button>
 
           <input
@@ -303,24 +553,24 @@ const FileExplorer = ({ onLogout }) => {
             type="file"
             multiple
             onChange={handleFileSelect}
-            className="hidden"
+            style={{ display: 'none' }}
           />
         </div>
       </div>
 
       {/* Error State */}
       {error && (
-        <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-6 mb-6">
-          <div className="flex items-start gap-3">
-            <AlertCircle className="w-6 h-6 text-red-400 flex-shrink-0 mt-0.5" />
-            <div>
-              <h3 className="text-red-400 font-medium mb-1">Connection Error</h3>
-              <p className="text-red-300/80 text-sm">{error}</p>
-              <p className="text-gray-500 text-xs mt-3">
-                Tip: Make sure your bucket has proper CORS configuration and your
-                IAM user has the necessary S3 permissions.
-              </p>
-            </div>
+        <div style={styles.error}>
+          <AlertCircle style={{ width: '24px', height: '24px', color: '#F87171', flexShrink: 0 }} />
+          <div>
+            <h3 style={{ color: '#F87171', fontWeight: '500', marginBottom: '4px' }}>
+              Connection Error
+            </h3>
+            <p style={{ color: 'rgba(248, 113, 113, 0.8)', fontSize: '0.875rem' }}>{error}</p>
+            <p style={{ color: '#6B7280', fontSize: '0.75rem', marginTop: '12px' }}>
+              Tip: Make sure your bucket has proper CORS configuration and your IAM user has the
+              necessary S3 permissions.
+            </p>
           </div>
         </div>
       )}
@@ -330,47 +580,63 @@ const FileExplorer = ({ onLogout }) => {
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`relative bg-[#252525] border-2 border-dashed rounded-xl min-h-[400px] transition-all ${
-          isDragging
-            ? 'border-emerald-500 bg-emerald-500/5'
-            : 'border-[#1C1C1C]'
-        }`}
+        style={{
+          ...styles.dropZone,
+          ...(isDragging ? styles.dropZoneActive : {}),
+        }}
       >
         {isDragging && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#0A0A0A]/80 rounded-xl z-10">
-            <div className="text-center">
-              <Upload className="w-12 h-12 text-emerald-400 mx-auto mb-3" />
-              <p className="text-emerald-400 font-medium">Drop files here to upload</p>
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: 'rgba(10, 10, 10, 0.8)',
+              borderRadius: '12px',
+              zIndex: 10,
+            }}
+          >
+            <div style={{ textAlign: 'center' }}>
+              <Upload style={{ width: '48px', height: '48px', color: '#10B981', margin: '0 auto 12px' }} />
+              <p style={{ color: '#10B981', fontWeight: '500' }}>Drop files here to upload</p>
             </div>
           </div>
         )}
 
         {isLoading ? (
-          <div className="flex items-center justify-center h-[400px]">
-            <div className="w-8 h-8 border-2 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin" />
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '400px' }}>
+            <div style={styles.spinner} />
           </div>
         ) : folders.length === 0 && files.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-[400px] text-center">
-            <Folder className="w-16 h-16 text-gray-600 mb-4" />
-            <p className="text-gray-400 mb-2">This folder is empty</p>
-            <p className="text-gray-600 text-sm">
+          <div style={styles.emptyState}>
+            <Folder style={{ width: '64px', height: '64px', color: '#4B5563', marginBottom: '16px' }} />
+            <p style={{ color: '#9CA3AF', marginBottom: '8px' }}>This folder is empty</p>
+            <p style={{ color: '#4B5563', fontSize: '0.875rem' }}>
               Drag and drop files here or use the upload button
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 p-4">
+          <div style={styles.grid}>
             {/* Folders */}
             {folders.map((folder) => (
               <div
                 key={folder.key}
                 onDoubleClick={() => navigateToFolder(folder.key)}
-                className="group relative bg-[#0A0A0A] border border-[#1C1C1C] rounded-xl p-4 cursor-pointer hover:border-emerald-500/30 hover:bg-[#1A1A1A] transition-all"
+                style={styles.card}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+                  e.currentTarget.style.backgroundColor = '#1A1A1A';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = '#1C1C1C';
+                  e.currentTarget.style.backgroundColor = '#0A0A0A';
+                }}
               >
-                <div className="flex flex-col items-center text-center">
-                  <Folder className="w-12 h-12 text-emerald-400 mb-3" />
-                  <p className="text-gray-200 text-sm font-medium truncate w-full">
-                    {folder.name}
-                  </p>
+                <div style={styles.cardContent}>
+                  <Folder style={{ width: '48px', height: '48px', color: '#10B981' }} />
+                  <p style={styles.fileName}>{folder.name}</p>
                 </div>
               </div>
             ))}
@@ -381,33 +647,23 @@ const FileExplorer = ({ onLogout }) => {
                 key={file.key}
                 onMouseEnter={() => setHoveredItem(file.key)}
                 onMouseLeave={() => setHoveredItem(null)}
-                className="group relative bg-[#0A0A0A] border border-[#1C1C1C] rounded-xl p-4 hover:border-gray-600 transition-all"
+                style={styles.card}
               >
-                <div className="flex flex-col items-center text-center">
+                <div style={styles.cardContent}>
                   {getFileIcon(file.type)}
-                  <p className="text-gray-200 text-sm font-medium truncate w-full mt-3 mb-1">
-                    {file.name}
-                  </p>
-                  <p className="text-gray-500 text-xs">
-                    {formatFileSize(file.size)}
-                  </p>
+                  <p style={styles.fileName}>{file.name}</p>
+                  <p style={styles.fileSize}>{formatFileSize(file.size)}</p>
                 </div>
 
                 {/* Action Overlay */}
                 {hoveredItem === file.key && (
-                  <div className="absolute inset-0 bg-[#0A0A0A]/90 rounded-xl flex items-center justify-center gap-2 animate-fade-in">
-                    <button
-                      onClick={() => handleCopyLink(file.key)}
-                      className="flex items-center gap-1.5 px-3 py-2 gradient-bg text-white text-xs font-medium rounded-lg hover:opacity-90 transition-opacity"
-                    >
-                      <Link className="w-3.5 h-3.5" />
+                  <div style={styles.overlay}>
+                    <button onClick={() => handleCopyLink(file.key)} style={styles.copyButton}>
+                      <Link style={{ width: '14px', height: '14px' }} />
                       Copy Link
                     </button>
-                    <button
-                      onClick={() => setShowDeleteModal(file)}
-                      className="flex items-center gap-1.5 px-3 py-2 bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-medium rounded-lg hover:bg-red-500/30 transition-all"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
+                    <button onClick={() => setShowDeleteModal(file)} style={styles.deleteButton}>
+                      <Trash2 style={{ width: '14px', height: '14px' }} />
                     </button>
                   </div>
                 )}
@@ -419,28 +675,24 @@ const FileExplorer = ({ onLogout }) => {
 
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-[#252525] border border-[#1C1C1C] rounded-xl p-6 max-w-md w-full">
-            <h3 className="text-lg font-semibold text-white mb-2">
-              Delete File?
-            </h3>
-            <p className="text-gray-400 text-sm mb-6">
+        <div style={styles.modal}>
+          <div style={styles.modalContent}>
+            <h3 style={styles.modalTitle}>Delete File?</h3>
+            <p style={styles.modalText}>
               Are you sure you want to delete{' '}
-              <span className="text-white font-medium">
-                {showDeleteModal.name}
-              </span>
-              ? This action cannot be undone.
+              <span style={{ color: '#ffffff', fontWeight: '500' }}>{showDeleteModal.name}</span>?
+              This action cannot be undone.
             </p>
-            <div className="flex justify-end gap-3">
+            <div style={styles.modalButtons}>
               <button
                 onClick={() => setShowDeleteModal(null)}
-                className="px-4 py-2 bg-[#0A0A0A] border border-[#1C1C1C] rounded-lg text-gray-300 hover:text-white hover:border-gray-600 transition-all"
+                style={styles.button}
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleDelete(showDeleteModal.key)}
-                className="px-4 py-2 bg-red-500/20 border border-red-500/30 text-red-400 rounded-lg hover:bg-red-500/30 transition-all"
+                style={styles.deleteButton}
               >
                 Delete
               </button>
@@ -451,20 +703,18 @@ const FileExplorer = ({ onLogout }) => {
 
       {/* Create Folder Modal */}
       {showFolderModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-[#252525] border border-[#1C1C1C] rounded-xl p-6 max-w-md w-full">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-white">
-                Create New Folder
-              </h3>
+        <div style={styles.modal}>
+          <div style={styles.modalContent}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+              <h3 style={{ ...styles.modalTitle, marginBottom: 0 }}>Create New Folder</h3>
               <button
                 onClick={() => {
                   setShowFolderModal(false);
                   setNewFolderName('');
                 }}
-                className="text-gray-400 hover:text-white transition-colors"
+                style={{ background: 'none', border: 'none', color: '#9CA3AF', cursor: 'pointer' }}
               >
-                <X className="w-5 h-5" />
+                <X style={{ width: '20px', height: '20px' }} />
               </button>
             </div>
             <input
@@ -472,26 +722,30 @@ const FileExplorer = ({ onLogout }) => {
               value={newFolderName}
               onChange={(e) => setNewFolderName(e.target.value)}
               placeholder="Folder name"
-              className="w-full bg-[#0A0A0A] border border-[#1C1C1C] rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all mb-4"
+              style={styles.input}
               autoFocus
               onKeyDown={(e) => {
                 if (e.key === 'Enter') handleCreateFolder();
               }}
             />
-            <div className="flex justify-end gap-3">
+            <div style={styles.modalButtons}>
               <button
                 onClick={() => {
                   setShowFolderModal(false);
                   setNewFolderName('');
                 }}
-                className="px-4 py-2 bg-[#0A0A0A] border border-[#1C1C1C] rounded-lg text-gray-300 hover:text-white hover:border-gray-600 transition-all"
+                style={styles.button}
               >
                 Cancel
               </button>
               <button
                 onClick={handleCreateFolder}
                 disabled={!newFolderName.trim()}
-                className="px-4 py-2 gradient-bg text-white font-medium rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                style={{
+                  ...styles.primaryButton,
+                  opacity: !newFolderName.trim() ? 0.5 : 1,
+                  cursor: !newFolderName.trim() ? 'not-allowed' : 'pointer',
+                }}
               >
                 Create
               </button>
@@ -502,11 +756,7 @@ const FileExplorer = ({ onLogout }) => {
 
       {/* Toast Notification */}
       {toast && (
-        <Toast
-          message={toast.message}
-          type={toast.type}
-          onClose={() => setToast(null)}
-        />
+        <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />
       )}
     </div>
   );

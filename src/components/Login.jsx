@@ -78,40 +78,97 @@ const Login = ({ onLogin, isLoading, error }) => {
   ];
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-[#0A0A0A]">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold mb-2">
+    <div
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '16px',
+        backgroundColor: '#0A0A0A',
+      }}
+    >
+      <div style={{ width: '100%', maxWidth: '420px' }}>
+        {/* Header */}
+        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+          <h1 style={{ fontSize: '2.25rem', fontWeight: 'bold', marginBottom: '8px' }}>
             <span className="gradient-text">TEDx</span>{' '}
-            <span className="text-white">File Manager</span>
+            <span style={{ color: '#ffffff' }}>File Manager</span>
           </h1>
-          <p className="text-gray-400">
+          <p style={{ color: '#9CA3AF', fontSize: '0.95rem' }}>
             Connect to your S3 bucket to manage files
           </p>
         </div>
 
-        <div className="bg-[#252525] border border-[#1C1C1C] rounded-xl p-6 shadow-2xl">
-          <form onSubmit={handleSubmit} className="space-y-5">
-            {inputFields.map((field) => (
-              <div key={field.name}>
-                <label className="block text-sm font-medium text-gray-300 mb-1.5">
+        {/* Form Card */}
+        <div
+          style={{
+            backgroundColor: '#252525',
+            border: '1px solid #1C1C1C',
+            borderRadius: '12px',
+            padding: '24px',
+            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
+          }}
+        >
+          <form onSubmit={handleSubmit}>
+            {inputFields.map((field, index) => (
+              <div key={field.name} style={{ marginBottom: index < inputFields.length - 1 ? '20px' : '24px' }}>
+                <label
+                  style={{
+                    display: 'block',
+                    fontSize: '0.875rem',
+                    fontWeight: '500',
+                    color: '#D1D5DB',
+                    marginBottom: '6px',
+                  }}
+                >
                   {field.label}
                 </label>
-                <div className="relative">
-                  <field.icon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+                <div style={{ position: 'relative' }}>
+                  <field.icon
+                    style={{
+                      position: 'absolute',
+                      left: '12px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      width: '20px',
+                      height: '20px',
+                      color: '#6B7280',
+                    }}
+                  />
                   <input
                     type={field.type}
                     name={field.name}
                     value={formData[field.name]}
                     onChange={handleChange}
                     placeholder={field.placeholder}
-                    className={`w-full bg-[#0A0A0A] border ${
-                      errors[field.name] ? 'border-red-500' : 'border-[#1C1C1C]'
-                    } rounded-lg pl-11 pr-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all`}
+                    style={{
+                      width: '100%',
+                      backgroundColor: '#0A0A0A',
+                      border: `1px solid ${errors[field.name] ? '#EF4444' : '#1C1C1C'}`,
+                      borderRadius: '8px',
+                      paddingLeft: '44px',
+                      paddingRight: '16px',
+                      paddingTop: '12px',
+                      paddingBottom: '12px',
+                      color: '#ffffff',
+                      fontSize: '0.95rem',
+                      outline: 'none',
+                      transition: 'border-color 0.2s, box-shadow 0.2s',
+                      boxSizing: 'border-box',
+                    }}
+                    onFocus={(e) => {
+                      e.target.style.borderColor = '#10B981';
+                      e.target.style.boxShadow = '0 0 0 2px rgba(16, 185, 129, 0.2)';
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.borderColor = errors[field.name] ? '#EF4444' : '#1C1C1C';
+                      e.target.style.boxShadow = 'none';
+                    }}
                   />
                 </div>
                 {errors[field.name] && (
-                  <p className="text-red-400 text-xs mt-1">
+                  <p style={{ color: '#F87171', fontSize: '0.75rem', marginTop: '4px' }}>
                     {errors[field.name]}
                   </p>
                 )}
@@ -119,21 +176,54 @@ const Login = ({ onLogin, isLoading, error }) => {
             ))}
 
             {error && (
-              <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-4">
-                <p className="text-red-400 text-sm">{error}</p>
+              <div
+                style={{
+                  backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                  border: '1px solid rgba(239, 68, 68, 0.3)',
+                  borderRadius: '8px',
+                  padding: '16px',
+                  marginBottom: '20px',
+                }}
+              >
+                <p style={{ color: '#F87171', fontSize: '0.875rem', margin: 0 }}>{error}</p>
               </div>
             )}
 
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full gradient-bg text-white font-semibold py-3 px-4 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+              className="gradient-bg"
+              style={{
+                width: '100%',
+                color: '#ffffff',
+                fontWeight: '600',
+                padding: '12px 16px',
+                borderRadius: '8px',
+                border: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                cursor: isLoading ? 'not-allowed' : 'pointer',
+                opacity: isLoading ? 0.5 : 1,
+                fontSize: '1rem',
+                transition: 'opacity 0.2s',
+              }}
             >
               {isLoading ? (
-                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <div
+                  style={{
+                    width: '20px',
+                    height: '20px',
+                    border: '2px solid rgba(255,255,255,0.3)',
+                    borderTopColor: '#ffffff',
+                    borderRadius: '50%',
+                    animation: 'spin 1s linear infinite',
+                  }}
+                />
               ) : (
                 <>
-                  <LogIn className="w-5 h-5" />
+                  <LogIn style={{ width: '20px', height: '20px' }} />
                   Connect to Bucket
                 </>
               )}
@@ -141,7 +231,14 @@ const Login = ({ onLogin, isLoading, error }) => {
           </form>
         </div>
 
-        <p className="text-center text-gray-500 text-xs mt-6">
+        <p
+          style={{
+            textAlign: 'center',
+            color: '#6B7280',
+            fontSize: '0.75rem',
+            marginTop: '24px',
+          }}
+        >
           Your credentials are stored locally in your browser
         </p>
       </div>
